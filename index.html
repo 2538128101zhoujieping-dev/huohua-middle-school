@@ -1,0 +1,1244 @@
+<!Doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火华中学 · 智慧校园统一平台</title>
+<meta name="description" content="火华中学智慧校园统一平台首页，提供校园新闻、通知公告、教学资源、招生信息等入口。">
+<style>
+  :root{
+    --green-700:#00612f;
+    --green-600:#007a3d;
+    --green-500:#0a8d48;
+    --green-050:#edf5f0;
+    --blue-700:#1f3d7a;
+    --blue-600:#284b96;
+    --ink-900:#182420;
+    --ink-700:#3c4a44;
+    --ink-500:#6d7b75;
+    --line:#e2eae5;
+    --bg:#f4f7f5;
+    --white:#fff;
+    --radius-sm:6px;
+    --radius-md:10px;
+    --radius-lg:16px;
+    --shadow-sm:0 1px 2px rgba(16,40,28,.05);
+    --shadow-md:0 6px 20px rgba(16,40,28,.08);
+    --maxw:1200px;
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.65;
+    color:var(--ink-900);
+    background:var(--bg);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,p,ul,figure{margin:0;padding:0;}
+  ul{list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+
+  .container{
+    width:100%;
+    max-width:var(--maxw);
+    margin-inline:auto;
+    padding-inline:20px;
+  }
+
+  .sr-only{
+    position:absolute;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .skip-link{
+    position:absolute;
+    left:16px;top:-60px;
+    z-index:200;
+    padding:10px 16px;
+    background:var(--green-600);
+    color:#fff;
+    border-radius:var(--radius-sm);
+    transition:top .2s ease;
+  }
+  .skip-link:focus{top:12px;}
+
+  :focus-visible{
+    outline:3px solid #ffb703;
+    outline-offset:2px;
+    border-radius:4px;
+  }
+
+  /* ============ 顶部导航 ============ */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--green-600);
+    color:#fff;
+    box-shadow:0 2px 12px rgba(0,40,20,.16);
+  }
+
+  .nav-inner{
+    max-width:var(--maxw);
+    margin-inline:auto;
+    padding:0 20px;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+    padding:6px 0;
+  }
+  .brand-mark{
+    width:40px;height:40px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#fff;
+    color:var(--green-600);
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .brand-name{
+    font-size:19px;
+    font-weight:700;
+    line-height:1.2;
+    letter-spacing:.06em;
+    white-space:nowrap;
+  }
+  .brand-sub{
+    display:block;
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:.14em;
+    opacity:.82;
+    line-height:1.3;
+    margin-top:2px;
+    white-space:nowrap;
+  }
+
+  .main-nav{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-width:0;
+  }
+
+  .nav-list{
+    display:flex;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:1px;
+  }
+  .nav-list > li{position:relative;}
+
+  .nav-link{
+    display:block;
+    padding:9px 9px;
+    font-size:14px;
+    line-height:1.4;
+    white-space:nowrap;
+    border-radius:var(--radius-sm);
+    transition:background-color .16s ease;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible{background:rgba(255,255,255,.16);}
+  .nav-link.is-current{
+    background:rgba(255,255,255,.2);
+    font-weight:600;
+  }
+
+  .has-sub > .nav-link::after{
+    content:"";
+    display:inline-block;
+    width:0;height:0;
+    margin-left:5px;
+    vertical-align:2px;
+    border-left:3.5px solid transparent;
+    border-right:3.5px solid transparent;
+    border-top:4px solid currentColor;
+    opacity:.75;
+  }
+
+  .sub-nav{
+    position:absolute;
+    top:calc(100% + 4px);
+    left:0;
+    min-width:132px;
+    padding:6px;
+    background:#fff;
+    color:var(--ink-900);
+    border-radius:var(--radius-md);
+    box-shadow:0 10px 30px rgba(16,40,28,.18);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-6px);
+    transition:opacity .16s ease, transform .16s ease, visibility .16s;
+  }
+  .sub-nav::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;
+    top:-10px;
+    height:10px;
+  }
+  .sub-nav a{
+    display:block;
+    padding:8px 12px;
+    font-size:14px;
+    border-radius:var(--radius-sm);
+    white-space:nowrap;
+    transition:background-color .14s ease, color .14s ease;
+  }
+  .sub-nav a:hover,
+  .sub-nav a:focus-visible{background:var(--green-050);color:var(--green-700);}
+
+  .has-sub:hover > .sub-nav,
+  .has-sub:focus-within > .sub-nav,
+  .has-sub.is-open > .sub-nav{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+
+  .nav-tools{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+    margin-left:6px;
+  }
+
+  .search{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .search input{
+    width:132px;
+    padding:7px 11px;
+    font-size:13px;
+    font-family:inherit;
+    color:var(--ink-900);
+    background:#fff;
+    border:1px solid transparent;
+    border-radius:var(--radius-sm);
+    transition:width .2s ease, border-color .16s ease;
+  }
+  .search input::placeholder{color:#8d9994;}
+  .search input:focus{
+    border-color:#ffb703;
+    outline:none;
+  }
+  .search button{
+    width:32px;height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:var(--radius-sm);
+    background:#fff;
+    color:var(--green-600);
+    transition:background-color .16s ease;
+  }
+  .search button:hover{background:#e8f2ec;}
+  .search button svg{width:16px;height:16px;}
+
+  .logout{
+    padding:7px 13px;
+    font-size:13px;
+    line-height:1.4;
+    white-space:nowrap;
+    color:#fff;
+    background:#c8392f;
+    border-radius:var(--radius-sm);
+    transition:background-color .16s ease;
+  }
+  .logout:hover{background:#a82c24;}
+
+  .nav-toggle{
+    display:none;
+    width:42px;height:42px;
+    margin-left:auto;
+    border-radius:var(--radius-sm);
+    background:rgba(255,255,255,.14);
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+  }
+  .nav-toggle span:not(.sr-only){
+    display:block;
+    width:20px;height:2px;
+    background:#fff;
+    border-radius:2px;
+    transition:transform .22s ease, opacity .18s ease;
+  }
+  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ============ 轮播 ============ */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:var(--green-700);
+  }
+  .hero-track{
+    display:flex;
+    transition:transform .62s cubic-bezier(.22,.61,.36,1);
+  }
+  .slide{
+    flex:0 0 100%;
+    width:100%;
+    min-height:clamp(300px,32vw,420px);
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    color:#fff;
+  }
+  .slide-1{background:linear-gradient(120deg,#007a3d 0%,#005a2d 62%,#0a4d2a 100%);}
+  .slide-2{background:linear-gradient(120deg,#284b96 0%,#1f3d7a 58%,#16305f 100%);}
+  .slide-3{background:linear-gradient(120deg,#0a7a52 0%,#12617a 52%,#284b96 100%);}
+
+  .slide-inner{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:var(--maxw);
+    margin-inline:auto;
+    padding:48px 20px;
+  }
+  .slide-eyebrow{
+    display:inline-block;
+    margin-bottom:14px;
+    padding:5px 12px;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    border:1px solid rgba(255,255,255,.42);
+    border-radius:999px;
+    background:rgba(255,255,255,.1);
+  }
+  .slide h2{
+    font-size:clamp(26px,3.4vw,42px);
+    line-height:1.28;
+    font-weight:700;
+    letter-spacing:.02em;
+    max-width:16em;
+  }
+  .slide-desc{
+    margin-top:14px;
+    font-size:clamp(15px,1.4vw,17px);
+    line-height:1.7;
+    color:rgba(255,255,255,.88);
+    max-width:32em;
+  }
+  .slide-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:26px;
+    padding:11px 22px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--green-700);
+    background:#fff;
+    border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.16);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .slide-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22);}
+  .slide-btn svg{width:15px;height:15px;}
+
+  .slide-deco{
+    position:absolute;
+    right:-60px;
+    top:50%;
+    transform:translateY(-50%);
+    width:min(46vw,520px);
+    height:auto;
+    opacity:.16;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  .hero-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    width:44px;height:44px;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    background:rgba(0,0,0,.22);
+    border-radius:50%;
+    backdrop-filter:blur(4px);
+    transition:background-color .18s ease;
+  }
+  .hero-arrow:hover{background:rgba(0,0,0,.4);}
+  .hero-arrow svg{width:18px;height:18px;}
+  .hero-arrow.prev{left:18px;}
+  .hero-arrow.next{right:18px;}
+
+  .hero-dots{
+    position:absolute;
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    z-index:3;
+    display:flex;
+    gap:9px;
+  }
+  .dot{
+    width:22px;height:22px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    background:none;
+    border-radius:999px;
+  }
+  .dot::before{
+    content:"";
+    width:9px;height:9px;
+    border-radius:999px;
+    background:rgba(255,255,255,.45);
+    transition:width .26s ease, background-color .26s ease;
+  }
+  .dot:hover::before{background:rgba(255,255,255,.75);}
+  .dot[aria-current="true"]::before{
+    width:24px;
+    background:#fff;
+  }
+
+  /* ============ 通用区块 ============ */
+  .main-pad{padding-block:36px 20px;}
+
+  .section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .section-title{
+    position:relative;
+    padding-left:13px;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  .section-title::before{
+    content:"";
+    position:absolute;
+    left:0;top:50%;
+    transform:translateY(-50%);
+    width:4px;height:18px;
+    border-radius:2px;
+    background:var(--green-600);
+  }
+  .section-more{
+    flex-shrink:0;
+    font-size:13px;
+    color:var(--ink-500);
+    white-space:nowrap;
+    transition:color .16s ease;
+  }
+  .section-more:hover{color:var(--green-600);}
+
+  /* ============ 资讯双栏 ============ */
+  .news-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+  }
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+  }
+  .card-body{padding:6px 22px 14px;}
+  .card-body > .section-head{padding-top:16px;}
+
+  .list-row{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    padding:13px 0;
+    border-bottom:1px solid #eef2ef;
+    font-size:15px;
+  }
+  .list-row:last-child{border-bottom:0;}
+  .list-row a{
+    flex:1 1 auto;
+    min-width:0;
+    color:var(--ink-900);
+    overflow-wrap:anywhere;
+    transition:color .14s ease;
+  }
+  .list-row a:hover{color:var(--green-600);}
+  .list-row time{
+    flex:0 0 auto;
+    font-size:13px;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink-500);
+    white-space:nowrap;
+  }
+  .list-row .badge{
+    flex:0 0 auto;
+    padding:1px 7px;
+    font-size:11.5px;
+    line-height:1.6;
+    color:var(--green-700);
+    background:var(--green-050);
+    border-radius:4px;
+  }
+
+  /* ============ 学校概况 ============ */
+  .about{
+    margin-top:34px;
+    padding:28px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+  }
+  .about-lead{
+    max-width:62ch;
+    font-size:15.5px;
+    line-height:1.85;
+    color:var(--ink-700);
+  }
+  .about-lead strong{color:var(--green-700);}
+
+  .dept-title{
+    margin:26px 0 14px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink-700);
+  }
+  .dept-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(132px,1fr));
+    gap:10px;
+  }
+  .dept{
+    padding:11px 14px;
+    font-size:14px;
+    text-align:center;
+    color:var(--ink-700);
+    background:var(--green-050);
+    border-radius:var(--radius-sm);
+    transition:background-color .16s ease, color .16s ease;
+  }
+  .dept:hover{background:#e0efe6;color:var(--green-700);}
+
+  /* ============ 快捷入口 ============ */
+  .services{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+  }
+  .service{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    padding:22px 20px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-md);
+    border-color:#cfe3d7;
+  }
+  .service-icon{
+    width:44px;height:44px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:var(--green-050);
+    color:var(--green-600);
+  }
+  .service:nth-child(2) .service-icon{background:#eaf0fb;color:var(--blue-600);}
+  .service:nth-child(3) .service-icon{background:#fdf1e6;color:#b5651d;}
+  .service:nth-child(4) .service-icon{background:#f6ecf7;color:#8a4b96;}
+  .service-icon svg{width:22px;height:22px;}
+  .service h3{font-size:16px;font-weight:600;}
+  .service p{font-size:13.5px;line-height:1.6;color:var(--ink-500);}
+
+  /* ============ 页脚 ============ */
+  .site-footer{
+    margin-top:46px;
+    padding:34px 20px 28px;
+    color:#b9c6c0;
+    background:#1c2723;
+  }
+  .footer-inner{
+    max-width:var(--maxw);
+    margin-inline:auto;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#fff;
+  }
+  .footer-brand .brand-mark{
+    width:34px;height:34px;
+    font-size:16px;
+    background:#2b3a34;
+    color:#8fd6ac;
+  }
+  .footer-brand strong{font-size:15px;letter-spacing:.06em;}
+  .footer-brand small{display:block;font-size:10.5px;letter-spacing:.12em;color:#8d9c96;margin-top:1px;}
+  .footer-meta{
+    font-size:13px;
+    line-height:1.8;
+    text-align:right;
+  }
+  .footer-meta a{color:#8fd6ac;}
+  .footer-meta a:hover{text-decoration:underline;}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:1180px){
+    .nav-toggle{display:flex;}
+
+    .main-nav{
+      position:absolute;
+      left:0;right:0;
+      top:100%;
+      margin:0;
+      padding:8px 12px 14px;
+      background:var(--green-700);
+      border-top:1px solid rgba(255,255,255,.12);
+      box-shadow:0 16px 30px rgba(0,0,0,.22);
+      display:none;
+      max-height:calc(100vh - 68px);
+      overflow-y:auto;
+    }
+    .main-nav.is-open{display:block;}
+
+    .nav-list{
+      flex-direction:column;
+      align-items:stretch;
+      gap:2px;
+    }
+    .nav-link{padding:12px 14px;font-size:15px;border-radius:var(--radius-sm);}
+
+    .has-sub > .nav-link::after{float:right;margin-top:8px;}
+
+    .sub-nav{
+      position:static;
+      min-width:0;
+      padding:2px 0 6px 14px;
+      background:transparent;
+      box-shadow:none;
+      opacity:1;
+      visibility:visible;
+      transform:none;
+      display:none;
+    }
+    .has-sub.is-open > .sub-nav{display:block;}
+    .sub-nav a{
+      color:rgba(255,255,255,.86);
+      padding:9px 12px;
+    }
+    .sub-nav a:hover,
+    .sub-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;}
+
+    .nav-tools{
+      display:none;
+      order:3;
+      width:100%;
+      padding:12px 14px 4px;
+      margin:8px 0 0;
+      border-top:1px solid rgba(255,255,255,.14);
+      gap:10px;
+    }
+    .main-nav.is-open .nav-tools{display:flex;}
+    .search{flex:1 1 auto;}
+    .search input{width:100%;}
+    .search input:focus{width:100%;}
+  }
+
+  @media (max-width:900px){
+    .news-grid{grid-template-columns:minmax(0,1fr);}
+    .services{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .footer-meta{text-align:left;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (max-width:768px){
+    .nav-inner{min-height:60px;padding:0 16px;}
+    .brand-mark{width:34px;height:34px;font-size:16px;}
+    .brand-name{font-size:16.5px;}
+    .brand-sub{font-size:9px;letter-spacing:.1em;}
+
+    .slide{min-height:270px;}
+    .slide-inner{padding:34px 20px 46px;}
+    .slide-eyebrow{margin-bottom:10px;font-size:11.5px;}
+    .slide-desc{margin-top:10px;font-size:14.5px;}
+    .slide-btn{margin-top:18px;padding:9px 18px;font-size:13.5px;}
+    .slide-deco{width:64vw;right:-80px;opacity:.13;}
+    .hero-arrow{display:none;}
+
+    .container{padding-inline:16px;}
+    .main-pad{padding-block:26px 12px;}
+    .card-body{padding:4px 16px 10px;}
+    .list-row{font-size:14.5px;gap:12px;}
+    .about{padding:20px 16px;}
+    .dept-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;}
+    .dept{padding:9px 8px;font-size:13px;}
+  }
+
+  @media (max-width:520px){
+    .services{grid-template-columns:minmax(0,1fr);}
+    .slide h2{font-size:24px;}
+    .hero-dots{bottom:14px;}
+    .list-row .badge{display:none;}
+  }
+
+  /* ============ 打印 ============ */
+  @media print{
+    body{background:#fff;color:#000;font-size:11.5pt;}
+    .site-header,.hero,.nav-toggle,.search,.logout,.services,.site-footer,.section-more,.hero-dots,.hero-arrow{display:none !important;}
+    .main-pad{padding:0;}
+    .card,.about{border:1px solid #bbb;box-shadow:none;break-inside:avoid;}
+    .news-grid{grid-template-columns:1fr;gap:14pt;}
+    .section-title{font-size:13pt;}
+    .list-row{font-size:11pt;border-bottom:1px solid #ddd;}
+    a{color:#000;text-decoration:none;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="火华中学首页">
+      <span class="brand-mark" aria-hidden="true">火</span>
+      <span>
+        <h1 class="brand-name">火华中学</h1>
+        <span class="brand-sub">HUOHUA MIDDLE SCHOOL</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span class="sr-only">展开导航菜单</span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a class="nav-link is-current" href="index.html" aria-current="page">首页</a></li>
+<li><a class="nav-link" href="about.html">学校概况</a></li>
+<li class="has-sub">
+  <a class="nav-link" href="org.html">机构设置</a>
+  <div class="sub-nav">
+    <a href="org.html">校长室</a>
+    <a href="org.html">教务处</a>
+    <a href="org.html">教科处</a>
+    <a href="org.html">政教处</a>
+    <a href="org.html">财务处</a>
+    <a href="org.html">总务处</a>
+    <a href="org.html">高中部</a>
+    <a href="org.html">初中部</a>
+  </div>
+</li>
+<li><a class="nav-link" href="news.html">新闻公告·党建</a></li>
+<li><a class="nav-link" href="enroll.html">招生信息</a></li>
+<li><a class="nav-link" href="resource.html">教学资源</a></li>
+<li><a class="nav-link" href="teacher.html">教师风采</a></li>
+<li><a class="nav-link" href="culture.html">校园文化</a></li>
+<li><a class="nav-link" href="contact.html">联系我们</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <form class="search" role="search" id="siteSearch" novalidate>
+          <label class="sr-only" for="searchInput">站内搜索</label>
+          <input type="search" id="searchInput" name="q" placeholder="站内搜索" autocomplete="off">
+          <button type="submit" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+          </button>
+        </form>
+        <a class="logout" href="login.html">退出登录</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-roledescription="轮播" aria-label="校园宣传">
+    <div class="hero-track" id="heroTrack">
+
+      <article class="slide slide-1" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 3 张">
+        <svg class="slide-deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#ffffff" stroke-width="2"></circle>
+          <circle cx="200" cy="200" r="108" fill="none" stroke="#ffffff" stroke-width="2"></circle>
+          <circle cx="200" cy="200" r="64" fill="none" stroke="#ffffff" stroke-width="2"></circle>
+          <path d="M200 20v360M20 200h360" stroke="#ffffff" stroke-width="1.5"></path>
+        </svg>
+        <div class="slide-inner">
+          <p class="slide-eyebrow">重点中学 · 优质教育</p>
+          <h2>火华中学 · 欢迎您</h2>
+          <p class="slide-desc">立德树人，全面发展。以扎实的教学与规范的管理，为每一位学生提供适合自己的成长路径。</p>
+          <a class="slide-btn" href="#about">
+            了解学校
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="slide slide-2" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 3 张">
+        <svg class="slide-deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <rect x="60" y="70" width="280" height="180" rx="14" fill="none" stroke="#ffffff" stroke-width="2"></rect>
+          <path d="M100 250v40M300 250v40M70 300h260" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M100 130h120M100 165h180M100 200h80" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div class="slide-inner">
+          <p class="slide-eyebrow">智慧校园 · 统一平台</p>
+          <h2>一套账号，连通教学与管理</h2>
+          <p class="slide-desc">校园网络、办公系统与教学资源统一接入，部门数据分级共享，教职工一次登录即可使用全部授权服务。</p>
+          <a class="slide-btn" href="#services">
+            查看服务入口
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="slide slide-3" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 3 张">
+        <svg class="slide-deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <path d="M200 60l120 60-120 60-120-60 120-60z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M80 180v70c0 30 54 50 120 50s120-20 120-50v-70" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M200 180v120" stroke="#ffffff" stroke-width="2"></path>
+        </svg>
+        <div class="slide-inner">
+          <p class="slide-eyebrow">2026 秋季招生</p>
+          <h2>面向全市招收高一新生</h2>
+          <p class="slide-desc">招生政策、报名流程与校园开放日安排已同步发布，欢迎家长与同学通过招生信息栏目查询。</p>
+          <a class="slide-btn" href="#admission">
+            进入招生信息
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <button class="hero-arrow prev" type="button" id="heroPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6"></path>
+      </svg>
+    </button>
+    <button class="hero-arrow next" type="button" id="heroNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"></path>
+      </svg>
+    </button>
+
+    <div class="hero-dots" id="heroDots" role="group" aria-label="选择幻灯片">
+      <button class="dot" type="button" aria-current="true" aria-label="第 1 张"></button>
+      <button class="dot" type="button" aria-current="false" aria-label="第 2 张"></button>
+      <button class="dot" type="button" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+  </section>
+
+  <div class="container main-pad">
+
+    <div class="news-grid">
+
+      <section class="card" id="news" aria-labelledby="newsTitle">
+        <div class="card-body">
+          <div class="section-head">
+            <h2 class="section-title" id="newsTitle">校园新闻</h2>
+            <a class="section-more" href="#news">更多 &gt;&gt;</a>
+          </div>
+          <ul>
+            <li class="list-row">
+              <a href="#news">我校 2026 秋季教研活动顺利开展</a>
+              <time datetime="2026-10-28">2026-10-28</time>
+            </li>
+            <li class="list-row">
+              <a href="#news">党建学习主题会议圆满结束</a>
+              <time datetime="2026-10-20">2026-10-20</time>
+            </li>
+            <li class="list-row">
+              <a href="#news">高一新生军训成果汇报</a>
+              <time datetime="2026-09-15">2026-09-15</time>
+            </li>
+            <li class="list-row">
+              <a href="#news">市学科竞赛我校斩获佳绩</a>
+              <time datetime="2026-09-08">2026-09-08</time>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="notice" aria-labelledby="noticeTitle">
+        <div class="card-body">
+          <div class="section-head">
+            <h2 class="section-title" id="noticeTitle">通知公告</h2>
+            <a class="section-more" href="#notice">更多 &gt;&gt;</a>
+          </div>
+          <ul>
+            <li class="list-row">
+              <a href="#notice">关于期中教学安排调整通知</a>
+              <time datetime="2026-10-30">2026-10-30</time>
+            </li>
+            <li class="list-row">
+              <a href="#notice">校园网络升级维护通知</a>
+              <time datetime="2026-10-25">2026-10-25</time>
+            </li>
+            <li class="list-row">
+              <a href="#notice">节假日安全工作提醒</a>
+              <time datetime="2026-10-01">2026-10-01</time>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="aboutTitle">学校概况</h2>
+      </div>
+      <p class="about-lead">
+        火华中学坚持<strong>立德树人、全面发展</strong>的办学方向，按学科与学段设置教学与管理部门，
+        教学、德育、总务与财务各司其职。学校统一管理教职工账号与终端设备，校内资源按部门分级共享，
+        公共通知面向全体教职工开放。
+      </p>
+
+      <h3 class="dept-title" id="departments">机构设置</h3>
+      <div class="dept-grid">
+        <a class="dept" href="#departments">校长室</a>
+        <a class="dept" href="#departments">教务处</a>
+        <a class="dept" href="#departments">教科处</a>
+        <a class="dept" href="#departments">政教处</a>
+        <a class="dept" href="#departments">财务处</a>
+        <a class="dept" href="#departments">总务处</a>
+        <a class="dept" href="#departments">高中部</a>
+        <a class="dept" href="#departments">初中部</a>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <h2 class="sr-only" id="servicesTitle">快捷入口</h2>
+
+      <a class="service" id="resources" href="resource.html">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 5.5A1.5 1.5 0 015.5 4H10v16H5.5A1.5 1.5 0 014 18.5z"></path>
+            <path d="M20 5.5A1.5 1.5 0 0018.5 4H14v16h4.5A1.5 1.5 0 0020 18.5z"></path>
+          </svg>
+        </span>
+        <h3>教学资源</h3>
+        <p>课件、教案与题库按学科归档，教师登录后可下载使用。</p>
+      </a>
+
+      <a class="service" id="teachers" href="teacher.html">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.6"></circle>
+            <path d="M4.5 20c0-4 3.4-6.4 7.5-6.4s7.5 2.4 7.5 6.4"></path>
+          </svg>
+        </span>
+        <h3>教师风采</h3>
+        <p>骨干教师、教研团队与优秀班主任介绍。</p>
+      </a>
+
+      <a class="service" id="enroll" href="enroll.html">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h9l4 4v14H6z"></path>
+            <path d="M15 3v4h4M9 12h7M9 16h5"></path>
+          </svg>
+        </span>
+        <h3>招生信息</h3>
+        <p>招生简章、报名流程与录取结果查询。</p>
+      </a>
+
+      <a class="service" id="culture" href="culture.html">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"></path>
+          </svg>
+        </span>
+        <h3>校园文化</h3>
+        <p>社团活动、艺术节与校园文明建设成果。</p>
+      </a>
+
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">火</span>
+      <span>
+        <strong>火华中学</strong>
+        <small>HUOHUA MIDDLE SCHOOL</small>
+      </span>
+    </div>
+    <p class="footer-meta">
+      火华中学 版权所有 &copy;2026 &nbsp;|&nbsp; 智慧校园统一平台<br>
+      技术支持与故障报修请联系总务处网络管理员
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  try {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- 顶部导航 ---------- */
+    var navToggle = document.getElementById("navToggle");
+    var mainNav = document.getElementById("mainNav");
+
+    if (navToggle && mainNav) {
+      navToggle.addEventListener("click", function () {
+        var open = mainNav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        var label = navToggle.querySelector(".sr-only");
+        if (label) label.textContent = open ? "收起导航菜单" : "展开导航菜单";
+      });
+
+      /* 移动端点击父项展开子菜单 */
+      mainNav.addEventListener("click", function (e) {
+        var link = e.target.closest("a.nav-link");
+        if (!link) return;
+        var parent = link.parentElement;
+        if (!parent || !parent.classList.contains("has-sub")) return;
+
+        if (window.matchMedia("(max-width: 1180px)").matches) {
+          e.preventDefault();
+          e.stopPropagation();
+          parent.classList.toggle("is-open");
+          return;
+        }
+        parent.classList.remove("is-open");
+      });
+
+      /* 点击外部收起移动菜单 */
+      document.addEventListener("click", function (e) {
+        if (!mainNav.classList.contains("is-open")) return;
+        if (mainNav.contains(e.target) || navToggle.contains(e.target)) return;
+        mainNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (mainNav.classList.contains("is-open")) {
+          mainNav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.focus();
+        }
+      });
+    }
+
+    /* ---------- 站内搜索（前端演示） ---------- */
+    var searchForm = document.getElementById("siteSearch");
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("searchInput");
+        var q = input ? input.value.trim() : "";
+        if (!q) {
+          if (input) input.focus();
+          return;
+        }
+        var target = document.getElementById("news");
+        if (target) {
+          target.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      });
+    }
+
+    /* ---------- 页内锚点平滑滚动 ---------- */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var header = document.querySelector(".site-header");
+      var offset = header ? header.offsetHeight + 10 : 10;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({
+        top: top,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      if (history.replaceState) {
+        history.replaceState(null, "", "#" + id);
+      }
+    });
+
+    /* ---------- 轮播 ---------- */
+    var track = document.getElementById("heroTrack");
+    var dots = Array.prototype.slice.call(document.querySelectorAll("#heroDots .dot"));
+    var prevBtn = document.getElementById("heroPrev");
+    var nextBtn = document.getElementById("heroNext");
+    var hero = document.querySelector(".hero");
+
+    if (track && dots.length) {
+      var total = dots.length;
+      var index = 0;
+      var timer = null;
+      var DELAY = 5200;
+
+      var go = function (next) {
+        index = (next % total + total) % total;
+        track.style.transform = "translateX(-" + index * 100 + "%)";
+        dots.forEach(function (d, i) {
+          if (i === index) {
+            d.setAttribute("aria-current", "true");
+          } else {
+            d.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      var stop = function () {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      var start = function () {
+        stop();
+        if (reduceMotion) return;
+        timer = window.setInterval(function () {
+          go(index + 1);
+        }, DELAY);
+      };
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+          go(i);
+          start();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          go(index - 1);
+          start();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          go(index + 1);
+          start();
+        });
+      }
+
+      if (hero) {
+        hero.addEventListener("mouseenter", stop);
+        hero.addEventListener("mouseleave", start);
+        hero.addEventListener("focusin", stop);
+        hero.addEventListener("focusout", function (e) {
+          if (!hero.contains(e.relatedTarget)) start();
+        });
+        hero.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            go(index - 1);
+            start();
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            go(index + 1);
+            start();
+          }
+        });
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
+
+      go(0);
+      start();
+    }
+  } catch (err) {
+    /* 脚本异常时页面静态内容保持可读 */
+    if (window.console && console.warn) {
+      console.warn("页面交互初始化失败：", err);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
