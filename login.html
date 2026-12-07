@@ -79,223 +79,7 @@
     border-radius:4px;
   }
 
-  /* ============ 顶部导航 ============ */
-  .site-header{
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:var(--green-600);
-    color:#fff;
-    box-shadow:0 2px 12px rgba(0,40,20,.16);
-  }
-
-  .nav-inner{
-    max-width:var(--maxw);
-    margin-inline:auto;
-    padding:0 20px;
-    min-height:68px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex-shrink:0;
-    padding:6px 0;
-  }
-  .brand-mark{
-    width:40px;height:40px;
-    flex-shrink:0;
-    border-radius:50%;
-    background:#fff;
-    color:var(--green-600);
-    display:grid;
-    place-items:center;
-    font-size:19px;
-    font-weight:700;
-    letter-spacing:0;
-  }
-  .brand-name{
-    font-size:19px;
-    font-weight:700;
-    line-height:1.2;
-    letter-spacing:.06em;
-    white-space:nowrap;
-  }
-  .brand-sub{
-    display:block;
-    font-size:10px;
-    font-weight:400;
-    letter-spacing:.14em;
-    opacity:.82;
-    line-height:1.3;
-    margin-top:2px;
-    white-space:nowrap;
-  }
-
-  .main-nav{
-    margin-left:auto;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    min-width:0;
-  }
-
-  .nav-list{
-    display:flex;
-    align-items:center;
-    flex-wrap:nowrap;
-    gap:1px;
-  }
-  .nav-list > li{position:relative;}
-
-  .nav-link{
-    display:block;
-    padding:9px 9px;
-    font-size:14px;
-    line-height:1.4;
-    white-space:nowrap;
-    border-radius:var(--radius-sm);
-    transition:background-color .16s ease;
-  }
-  .nav-link:hover,
-  .nav-link:focus-visible{background:rgba(255,255,255,.16);}
-  .nav-link.is-current{
-    background:rgba(255,255,255,.2);
-    font-weight:600;
-  }
-
-  .has-sub > .nav-link::after{
-    content:"";
-    display:inline-block;
-    width:0;height:0;
-    margin-left:5px;
-    vertical-align:2px;
-    border-left:3.5px solid transparent;
-    border-right:3.5px solid transparent;
-    border-top:4px solid currentColor;
-    opacity:.75;
-  }
-
-  .sub-nav{
-    position:absolute;
-    top:calc(100% + 4px);
-    left:0;
-    min-width:132px;
-    padding:6px;
-    background:#fff;
-    color:var(--ink-900);
-    border-radius:var(--radius-md);
-    box-shadow:0 10px 30px rgba(16,40,28,.18);
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(-6px);
-    transition:opacity .16s ease, transform .16s ease, visibility .16s;
-  }
-  .sub-nav::before{
-    content:"";
-    position:absolute;
-    left:0;right:0;
-    top:-10px;
-    height:10px;
-  }
-  .sub-nav a{
-    display:block;
-    padding:8px 12px;
-    font-size:14px;
-    border-radius:var(--radius-sm);
-    white-space:nowrap;
-    transition:background-color .14s ease, color .14s ease;
-  }
-  .sub-nav a:hover,
-  .sub-nav a:focus-visible{background:var(--green-050);color:var(--green-700);}
-
-  .has-sub:hover > .sub-nav,
-  .has-sub:focus-within > .sub-nav,
-  .has-sub.is-open > .sub-nav{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-  }
-
-  .nav-tools{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    flex-shrink:0;
-    margin-left:6px;
-  }
-
-  .search{
-    display:flex;
-    align-items:center;
-    gap:4px;
-  }
-  .search input{
-    width:132px;
-    padding:7px 11px;
-    font-size:13px;
-    font-family:inherit;
-    color:var(--ink-900);
-    background:#fff;
-    border:1px solid transparent;
-    border-radius:var(--radius-sm);
-    transition:width .2s ease, border-color .16s ease;
-  }
-  .search input::placeholder{color:#8d9994;}
-  .search input:focus{
-    border-color:#ffb703;
-    outline:none;
-  }
-  .search button{
-    width:32px;height:32px;
-    display:grid;
-    place-items:center;
-    border-radius:var(--radius-sm);
-    background:#fff;
-    color:var(--green-600);
-    transition:background-color .16s ease;
-  }
-  .search button:hover{background:#e8f2ec;}
-  .search button svg{width:16px;height:16px;}
-
-  .logout{
-    padding:7px 13px;
-    font-size:13px;
-    line-height:1.4;
-    white-space:nowrap;
-    color:#fff;
-    background:#c8392f;
-    border-radius:var(--radius-sm);
-    transition:background-color .16s ease;
-  }
-  .logout:hover{background:#a82c24;}
-
-  .nav-toggle{
-    display:none;
-    width:42px;height:42px;
-    margin-left:auto;
-    border-radius:var(--radius-sm);
-    background:rgba(255,255,255,.14);
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    gap:5px;
-  }
-  .nav-toggle span:not(.sr-only){
-    display:block;
-    width:20px;height:2px;
-    background:#fff;
-    border-radius:2px;
-    transition:transform .22s ease, opacity .18s ease;
-  }
-  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(2){opacity:0;}
-  .nav-toggle[aria-expanded="true"] span:not(.sr-only):nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
 .login-wrap{
     min-height:100vh;
     background:linear-gradient(140deg,#284b96,#3b68c2);
@@ -333,49 +117,65 @@
 <div class="login-wrap">
     <div class="login-card">
         <div class="login-head">
-            <h1>火华中学校园信息平台</h1>
-            <p>教职工统一身份登录</p>
+            <h1>火华中学 · 学生平台</h1>
+            <p>请输入姓名与学号登录</p>
         </div>
         <div class="login-body">
             <div class="form-row">
-                <label>教职工账号</label>
-                <input type="text" id="username" placeholder="输入工号">
+                <label>学生姓名</label>
+                <input type="text" id="studentName" placeholder="请输入您的姓名">
             </div>
             <div class="form-row">
-                <label>登录密码</label>
-                <input type="password" id="password" placeholder="输入密码">
+                <label>学号</label>
+                <input type="text" id="studentId" placeholder="请输入您的学号">
             </div>
             <div class="check-row">
                 <input type="checkbox" id="remember">
-                <label for="remember">记住账号（本地保存）</label>
+                <label for="remember">记住我（下次自动填充）</label>
             </div>
-            <button class="login-submit" onclick="doLogin()">登录系统</button>
+            <button class="login-submit" onclick="doLogin()">登录平台</button>
             <div class="login-tip">
-                校外访问请先接入SSL‑VPN<br>忘记密码联系学校信息中心
+                学号忘记请联系班主任<br>如有问题请联系学校信息中心
             </div>
         </div>
     </div>
 </div>
 <script>
 window.onload=function(){
-    let saveUser = localStorage.getItem("saveUserName");
-    if(saveUser){
-        document.getElementById("username").value = saveUser;
-        document.getElementById("remember").checked=true;
+    // 读取上次保存的登录信息
+    let savedName = localStorage.getItem("savedStudentName");
+    let savedId = localStorage.getItem("savedStudentId");
+    if(savedName && savedId){
+        document.getElementById("studentName").value = savedName;
+        document.getElementById("studentId").value = savedId;
+        document.getElementById("remember").checked = true;
     }
 }
+
 function doLogin(){
-    let u = document.getElementById("username").value.trim();
-    let p = document.getElementById("password").value.trim();
-    let rem = document.getElementById("remember").checked;
-    if(!u || !p){alert("账号密码不能为空！");return;}
-    if(rem){
-        localStorage.setItem("saveUserName",u);
+    let name = document.getElementById("studentName").value.trim();
+    let id = document.getElementById("studentId").value.trim();
+    let remember = document.getElementById("remember").checked;
+
+    if(!name){alert("请输入您的姓名！");return;}
+    if(!id){alert("请输入您的学号！");return;}
+
+    // 保存登录信息到本地存储
+    sessionStorage.setItem("studentName", name);
+    sessionStorage.setItem("studentId", id);
+
+    // 如果勾选"记住我"，长期保存信息
+    if(remember){
+        localStorage.setItem("savedStudentName", name);
+        localStorage.setItem("savedStudentId", id);
     }else{
-        localStorage.removeItem("saveUserName");
+        localStorage.removeItem("savedStudentName");
+        localStorage.removeItem("savedStudentId");
     }
-    //登录成功跳转到网站首页
-    window.location.href="index.html";
+
+    alert("欢迎你，" + name + "！");
+    // 登录成功跳转到首页
+    window.location.href = "index.html";
 }
 </script>
 </body>
