@@ -15,6 +15,8 @@
         .profile-card { background: linear-gradient(135deg, #3498db, #2c3e50); color: white; padding: 25px; border-radius: 10px; margin-bottom: 30px; }
         .profile-card h2 { font-size: 22px; margin-bottom: 8px; }
         .profile-card p { opacity: 0.9; font-size: 15px; }
+        .logout-btn { background: #e74c3c; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; float: right; margin-top: -45px; }
+        .logout-btn:hover { background: #c0392b; }
 
         .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
         .tab-btn { padding: 10px 20px; background: #f5f5f5; border: none; border-radius: 5px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
@@ -46,7 +48,7 @@
         .record-meta { font-size: 13px; color: #888; margin-bottom: 6px; }
         .record-desc { font-size: 14px; color: #555; line-height: 1.6; }
         .empty-tip { text-align: center; color: #999; padding: 30px; }
-        .del-btn { background: #e74c3c; padding: 4px 8px; font-size: 12px; margin-left: 8px; }
+        .del-btn { background: #e74c3c; padding: 4px 8px; font-size: 12px; border-radius: 4px; }
 
         footer { background: #2c3e50; color: white; text-align: center; padding: 15px; margin-top: 50px; }
     </style>
@@ -59,13 +61,15 @@
     <nav>
         <a href="index.html">🏠 首页</a>
         <a href="my.html" style="color:#f1c40f; font-weight:bold;">👤 我的中心</a>
-        <a href="index.html">← 返回主页</a>
+        <a href="javascript:logout()">🚪 退出登录</a>
     </nav>
 
     <div class="container">
+        <!-- 用户信息卡片 - 自动读取登录信息 -->
         <div class="profile-card">
-            <h2>👤 欢迎你，林小雨</h2>
-            <p>学号：202603028 &nbsp;|&nbsp; 班级：高一(3)班</p>
+            <h2>👤 欢迎你，<span id="user-name">同学</span></h2>
+            <p>学号：<span id="user-id">——</span> &nbsp;|&nbsp; 身份：在校学生</p>
+            <button class="logout-btn" onclick="logout()">退出登录</button>
         </div>
 
         <div class="tabs">
@@ -145,7 +149,7 @@
             <button class="submit-btn" onclick="submitScholarship()">📤 提交奖学金申请</button>
         </div>
 
-        <!-- ========== 申请记录（自动保存版） ========== -->
+        <!-- ========== 申请记录 ========== -->
         <div id="records" class="tab-content">
             <h3>📋 我的申请记录</h3>
             
@@ -157,7 +161,7 @@
                     <option value="grant">助学金申请</option>
                     <option value="scholarship">奖学金申请</option>
                 </select>
-                <button style="margin-left:10px; background:#95a5a6; padding:5px 12px; font-size:13px;" onclick="clearAllRecords()">清空全部</button>
+                <button style="margin-left:10px; background:#95a5a6; padding:5px 12px; font-size:13px; border-radius:4px;" onclick="clearAllRecords()">清空全部</button>
             </div>
 
             <div id="records-list">
@@ -171,8 +175,28 @@
     </footer>
 
     <script>
-        // 页面加载时读取记录
-        let applications = JSON.parse(localStorage.getItem('my_applications') || '[]');
+        // ========== 登录验证与用户信息 ==========
+        let studentName = sessionStorage.getItem("studentName");
+        let studentId = sessionStorage.getItem("studentId");
+        let applications = JSON.parse(localStorage.getItem('apps_' + studentId) || '[]');
+
+        // 未登录跳转
+        if (!studentName || !studentId) {
+            alert("请先登录！");
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("user-name").textContent = studentName;
+            document.getElementById("user-id").textContent = studentId;
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm("确定退出登录吗？")) {
+                sessionStorage.removeItem("studentName");
+                sessionStorage.removeItem("studentId");
+                window.location.href = "login.html";
+            }
+        }
 
         // 切换标签
         function switchTab(tabId) {
@@ -183,24 +207,24 @@
             if (tabId === 'records') renderRecords();
         }
 
-        // 生成唯一ID
+        // 生成ID
         function genId() {
             return Date.now().toString(36) + Math.random().toString(36).slice(2);
         }
 
-        // 获取当前时间
+        // 当前时间
         function nowTime() {
             const d = new Date();
             return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
         }
 
-        // 保存记录到本地
+        // 保存记录（按学号分开存储）
         function saveRecord(record) {
             record.id = genId();
             record.time = nowTime();
-            record.status = 'pending'; // 默认：审核中
-            applications.unshift(record); // 新记录放最前面
-            localStorage.setItem('my_applications', JSON.stringify(applications));
+            record.status = 'pending';
+            applications.unshift(record);
+            localStorage.setItem('apps_' + studentId, JSON.stringify(applications));
             alert('✅ 提交成功！请到【申请记录】查看进度。');
         }
 
@@ -218,7 +242,6 @@
                 content: `时间：${start} 至 ${end}<br>原因：${reason}`
             });
 
-            // 清空表单
             document.getElementById('leave-type').value = '';
             document.getElementById('leave-start').value = '';
             document.getElementById('leave-end').value = '';
@@ -259,23 +282,23 @@
             document.getElementById('sch-desc').value = '';
         }
 
-        // 删除单条记录
+        // 删除单条
         function deleteRecord(id) {
             if (!confirm('确定删除这条记录吗？')) return;
             applications = applications.filter(r => r.id !== id);
-            localStorage.setItem('my_applications', JSON.stringify(applications));
+            localStorage.setItem('apps_' + studentId, JSON.stringify(applications));
             renderRecords();
         }
 
-        // 清空所有
+        // 清空全部
         function clearAllRecords() {
             if (!confirm('确定清空全部记录吗？此操作不可恢复！')) return;
             applications = [];
-            localStorage.removeItem('my_applications');
+            localStorage.removeItem('apps_' + studentId);
             renderRecords();
         }
 
-        // 渲染记录列表
+        // 渲染记录
         function renderRecords() {
             const list = document.getElementById('records-list');
             const filter = document.getElementById('filter-type').value;
@@ -296,15 +319,13 @@
                     </div>
                     <div class="record-meta">提交时间：${r.time}</div>
                     <div class="record-desc">${r.content}</div>
-                    <button class="submit-btn del-btn" onclick="deleteRecord('${r.id}')">删除此记录</button>
+                    <button class="submit-btn del-btn" onclick="deleteRecord('${r.id}')">删除</button>
                 </div>
             `).join('');
         }
 
-        // 页面加载时初始化记录
-        document.addEventListener('DOMContentLoaded', () => {
-            renderRecords();
-        });
+        // 页面加载渲染记录
+        document.addEventListener('DOMContentLoaded', renderRecords);
     </script>
 </body>
 </html>
