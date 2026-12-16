@@ -56,7 +56,6 @@
   }
   :focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:4px;}
 
-  /* ===== 顶部导航 ===== */
   .site-header{
     position:sticky;top:0;z-index:100;
     background:var(--green-600);
@@ -128,7 +127,6 @@
   }
   .logout:hover{background:#a82c24;}
 
-  /* ===== 正文 ===== */
   .page-title{
     font-size:24px;color:var(--green-700);
     padding-bottom:12px;border-bottom:2px solid var(--green-600);
@@ -150,7 +148,12 @@
     color:var(--ink-500);background:var(--green-050);
     border-radius:var(--radius-sm);padding:12px 14px;
   }
-
+  .debug-info{
+    background:#f0f0f0;
+    padding:10px;
+    font-size:13px;
+    margin-bottom:12px;
+  }
   .perm-list{margin-top:6px;}
   .perm-item{
     display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -231,7 +234,7 @@
 <main>
   <div class="container">
     <h2 class="page-title">个人中心</h2>
-
+    <div class="debug-info" id="debugBox"></div>
     <div class="card">
       <h3>当前登录账号信息</h3>
       <div class="info-row"><span class="k">登录账号</span><span id="uName">-</span></div>
@@ -265,7 +268,6 @@
 <footer>火华中学 版权所有 ©2026 | 智慧校园统一平台</footer>
 
 <script>
-  /* ===== 角色-权限配置 ===== */
   var roleData = {
     manager:{
       roleName:"中层管理",
@@ -304,12 +306,14 @@
   var uName = document.getElementById("uName");
   var uRole = document.getElementById("uRole");
   var permBox = document.getElementById("permBox");
+  var debugBox = document.getElementById("debugBox");
 
-  /* ===== 读取登录会话 ===== */
   var loginName = sessionStorage.getItem("loginUserName");
   var loginRole = sessionStorage.getItem("loginUserRole");
+  debugBox.innerText = `读取：loginUserName="${loginName}", loginUserRole="${loginRole}"`;
 
   if(!loginName || !loginRole || !roleData[loginRole]){
+    alert("请先登录！（读取会话为空）");
     window.location.replace("login.html");
   }
 
@@ -317,7 +321,6 @@
     var data = roleData[role];
     uName.textContent = name;
     uRole.innerHTML = '<span class="tag ' + data.tagClass + '">' + data.roleName + '</span>';
-
     var html = "";
     for(var i = 0; i < data.perms.length; i++){
       var p = data.perms[i];
@@ -338,13 +341,13 @@
 
   render(loginRole, loginName);
 
-  /* ===== 模拟同一台电脑切换账号 ===== */
   function switchRole(role, demoName){
     sessionStorage.setItem("loginUserName", demoName);
     sessionStorage.setItem("loginUserRole", role);
     loginName = demoName;
     loginRole = role;
     render(role, demoName);
+    debugBox.innerText = `读取：loginUserName="${loginName}", loginUserRole="${loginRole}"`;
   }
 
   document.getElementById("btnManager").addEventListener("click", function(){
@@ -354,7 +357,6 @@
     switchRole("teacher", "lilaoshi");
   });
 
-  /* ===== 退出登录：清空会话 ===== */
   document.getElementById("btnLogout").addEventListener("click", function(e){
     e.preventDefault();
     sessionStorage.clear();
