@@ -46,7 +46,7 @@
   }
   .login-card{
     width:100%;
-    max-width:460px;
+    max-width:470px;
     background:#fff;
     border-radius:var(--radius-lg);
     box-shadow:var(--shadow-md);
@@ -60,7 +60,7 @@
   }
   .login-header h1{font-size:21px;letter-spacing:.04em;margin-bottom:6px;}
   .login-header p{font-size:13px;opacity:.85;}
-  .login-body{padding:30px 28px;}
+  .login-body{padding:28px;}
   .tip-text{
     font-size:13px;
     line-height:1.8;
@@ -68,9 +68,9 @@
     background:var(--green-050);
     border-radius:var(--radius-sm);
     padding:12px 14px;
-    margin-bottom:22px;
+    margin-bottom:20px;
   }
-  .form-item{margin-bottom:18px;}
+  .form-item{margin-bottom:16px;}
   .form-item label{
     display:block;
     font-size:14px;
@@ -100,7 +100,7 @@
     gap:6px;
     font-size:14px;
     color:var(--ink-700);
-    margin-bottom:24px;
+    margin:4px 0 22px;
   }
   .login-btn{
     width:100%;
@@ -118,7 +118,7 @@
   .back-index{
     display:block;
     text-align:center;
-    margin-top:18px;
+    margin-top:16px;
     font-size:14px;
     color:var(--green-600);
   }
@@ -127,7 +127,7 @@
     display:none;
     font-size:13px;
     color:#c8392f;
-    margin-bottom:14px;
+    margin-bottom:12px;
   }
   .err-msg.show{display:block;}
 
@@ -146,29 +146,30 @@
   <div class="login-card">
     <div class="login-header">
       <h1>火华中学 · 智慧校园统一平台</h1>
-      <p>权限跟随账号 · 不受登录电脑设备限制</p>
+      <p>一套入口 · 中层 / 教师 / 学生按账号授权</p>
     </div>
     <div class="login-body">
       <div class="tip-text">
         💡 演示说明：<br>
-        可在【中层个人独立电脑】或【教师合用公用电脑】登录；<br>
-        权限完全由账号角色决定，与使用哪台电脑无关。<br>
+        同一台电脑（公用电脑）换不同账号登录，权限立即不同；<br>
+        权限只跟账号身份绑定，与用哪台电脑无关。<br>
         公用电脑请 <b>不要勾选“记住账号”</b>，关闭浏览器后登录状态自动清除。
       </div>
 
       <div class="err-msg" id="errMsg"></div>
 
       <div class="form-item">
-        <label for="loginName">登录账号</label>
-        <input type="text" id="loginName" placeholder="如：zhangsan" autocomplete="username">
+        <label for="loginRole">登录身份</label>
+        <select id="loginRole">
+          <option value="manager">中层管理</option>
+          <option value="teacher">普通教师</option>
+          <option value="student">学生</option>
+        </select>
       </div>
 
       <div class="form-item">
-        <label for="loginRole">账号角色（模拟）</label>
-        <select id="loginRole">
-          <option value="teacher">普通教师</option>
-          <option value="manager">中层管理</option>
-        </select>
+        <label for="loginName" id="nameLabel">账号</label>
+        <input type="text" id="loginName" placeholder="请输入账号" autocomplete="username">
       </div>
 
       <div class="check-wrap">
@@ -186,9 +187,28 @@
 
 <script>
   var nameInput = document.getElementById("loginName");
+  var nameLabel = document.getElementById("nameLabel");
   var roleSelect = document.getElementById("loginRole");
   var rememberMe = document.getElementById("rememberMe");
   var errMsg = document.getElementById("errMsg");
+
+  // 不同身份，输入框提示不同
+  var roleHint = {
+    manager:{label:"账号", placeholder:"如：zhangzhuren"},
+    teacher:{label:"账号", placeholder:"如：lilaoshi"},
+    student:{label:"学号", placeholder:"如：202601001"}
+  };
+
+  function refreshHint(){
+    var r = roleSelect.value;
+    var h = roleHint[r] || roleHint.teacher;
+    nameLabel.textContent = h.label;
+    nameInput.placeholder = h.placeholder;
+    // 切换身份后，回填对应身份保存过的账号
+    var saved = localStorage.getItem("saveName_" + r);
+    nameInput.value = saved || "";
+    rememberMe.checked = !!saved;
+  }
 
   function showError(msg){
     errMsg.textContent = msg;
@@ -197,45 +217,37 @@
 
   function doLogin(){
     var userName = nameInput.value.trim();
-    var userRole = roleSelect.value;
+    var role = roleSelect.value;
 
     if(!userName){
-      showError("请输入登录账号。");
+      showError("请输入" + nameLabel.textContent + "。");
       nameInput.focus();
       return;
     }
     errMsg.classList.remove("show");
 
+    // 会话级：关闭浏览器即失效
     sessionStorage.setItem("loginUserName", userName);
-    sessionStorage.setItem("loginUserRole", userRole);
+    sessionStorage.setItem("loginUserRole", role);
 
     if(rememberMe.checked){
-      localStorage.setItem("saveUserName", userName);
-      localStorage.setItem("saveUserRole", userRole);
+      localStorage.setItem("saveName_" + role, userName);
     }else{
-      localStorage.removeItem("saveUserName");
-      localStorage.removeItem("saveUserRole");
+      localStorage.removeItem("saveName_" + role);
     }
-    // 确认写入完成再跳转
-    setTimeout(()=>{
+
+    setTimeout(function(){
       window.location.href = "my.html";
-    }, 100);
+    }, 80);
   }
 
+  roleSelect.addEventListener("change", refreshHint);
   document.getElementById("btnLogin").addEventListener("click", doLogin);
   nameInput.addEventListener("keydown", function(e){
     if(e.key === "Enter"){ doLogin(); }
   });
 
-  window.addEventListener("load", function(){
-    var saveName = localStorage.getItem("saveUserName");
-    var saveRole = localStorage.getItem("saveUserRole");
-    if(saveName){
-      nameInput.value = saveName;
-      if(saveRole){ roleSelect.value = saveRole; }
-      rememberMe.checked = true;
-    }
-  });
+  refreshHint();
 </script>
 </body>
 </html>
