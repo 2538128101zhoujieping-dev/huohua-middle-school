@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>火华中学－个人中心</title>
 <style>
   :root{
@@ -521,7 +524,6 @@
 <footer>火华中学 版权所有 ©2026 | 智慧校园统一平台</footer>
 
 <script>
-  /* ============ 权限总表 ============ */
   var PERMS = [
     {key:"noticePublish", name:"全校通知公告发布"},
     {key:"approve",       name:"部门审批流程处理"},
@@ -538,7 +540,6 @@
     {key:"homework",      name:"查看作业与通知"}
   ];
 
-  /* ============ 身份定义 ============ */
   var ROLES = {
     manager:{
       roleName:"中层管理",
@@ -558,7 +559,6 @@
     }
   };
 
-  /* ============ 渲染权限列表 ============ */
   function buildPermList(role){
     var allow = ROLES[role].allow;
     var html = "";
@@ -579,32 +579,23 @@
   document.getElementById("perm-teacher").innerHTML = buildPermList("teacher");
   document.getElementById("perm-student").innerHTML = buildPermList("student");
 
-  /* ============ 会话 ============ */
-  var loginName = sessionStorage.getItem("loginUserName");
-  var loginRole = sessionStorage.getItem("loginUserRole");
+  var loginName = localStorage.getItem("loginUserName");
+  var loginRole = localStorage.getItem("loginUserRole");
 
-  if(!loginName || !loginRole || !ROLES[loginRole]){
-    window.location.replace("login.html");
-  }
-
-  /* ============ 切换显示对应页面 ============ */
   function showPage(role, name){
-    // 隐藏全部页面
     var pages = document.querySelectorAll(".role-page");
     for(var i = 0; i < pages.length; i++){
       pages[i].classList.remove("active");
     }
-    // 显示当前身份页面
+
     var target = document.getElementById("page-" + role);
     if(target){ target.classList.add("active"); }
 
-    // 填充账号名称
     var names = document.querySelectorAll(".js-name");
     for(var j = 0; j < names.length; j++){
       names[j].textContent = name;
     }
 
-    // 演示按钮高亮
     var btns = document.querySelectorAll(".demo-btn");
     for(var k = 0; k < btns.length; k++){
       if(btns[k].getAttribute("data-role") === role){
@@ -618,30 +609,48 @@
     window.scrollTo(0, 0);
   }
 
-  showPage(loginRole, loginName);
+  function loginFail(){
+    document.body.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;">' +
+      '<div style="text-align:center;padding:24px;">' +
+      '<p style="font-size:18px;color:#c8392f;margin-bottom:12px;">请先登录</p>' +
+      '<p style="font-size:14px;color:#666;margin-bottom:18px;">未检测到登录身份，请返回登录页。</p>' +
+      '<a href="login.html" style="padding:10px 20px;background:#007a3d;color:#fff;border-radius:6px;text-decoration:none;">返回登录页</a>' +
+      '</div></div>';
+  }
 
-  /* ============ 演示：同机切换身份 ============ */
+  if(!loginName || !loginRole || !ROLES[loginRole]){
+    loginFail();
+  }else{
+    showPage(loginRole, loginName);
+  }
+
   var demoBtns = document.querySelectorAll(".demo-btn");
   for(var d = 0; d < demoBtns.length; d++){
     demoBtns[d].addEventListener("click", function(){
       var role = this.getAttribute("data-role");
       var name = ROLES[role].demoName;
-      sessionStorage.setItem("loginUserName", name);
-      sessionStorage.setItem("loginUserRole", role);
+
+      localStorage.setItem("loginUserName", name);
+      localStorage.setItem("loginUserRole", role);
+
       loginRole = role;
       loginName = name;
+
       showPage(role, name);
     });
   }
 
-  /* ============ 退出登录 ============ */
   document.getElementById("btnLogout").addEventListener("click", function(e){
     e.preventDefault();
-    sessionStorage.clear();
+
+    localStorage.removeItem("loginUserName");
+    localStorage.removeItem("loginUserRole");
     localStorage.removeItem("saveName_manager");
     localStorage.removeItem("saveName_teacher");
     localStorage.removeItem("saveName_student");
-    window.location.href = "login.html";
+
+    window.location.replace("login.html");
   });
 </script>
 </body>
