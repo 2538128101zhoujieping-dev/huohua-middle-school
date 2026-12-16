@@ -206,11 +206,9 @@
     }
     errMsg.classList.remove("show");
 
-    // 会话级存储：关闭浏览器即失效，适合公用电脑
     sessionStorage.setItem("loginUserName", userName);
     sessionStorage.setItem("loginUserRole", userRole);
 
-    // 仅勾选“记住账号”才持久化
     if(rememberMe.checked){
       localStorage.setItem("saveUserName", userName);
       localStorage.setItem("saveUserRole", userRole);
@@ -218,8 +216,10 @@
       localStorage.removeItem("saveUserName");
       localStorage.removeItem("saveUserRole");
     }
-
-    window.location.href = "my.html";
+    // 确认写入完成再跳转
+    setTimeout(()=>{
+      window.location.href = "my.html";
+    }, 100);
   }
 
   document.getElementById("btnLogin").addEventListener("click", doLogin);
@@ -227,7 +227,6 @@
     if(e.key === "Enter"){ doLogin(); }
   });
 
-  // 回填记住的账号
   window.addEventListener("load", function(){
     var saveName = localStorage.getItem("saveUserName");
     var saveRole = localStorage.getItem("saveUserRole");
