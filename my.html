@@ -11,6 +11,7 @@
     --green-050:#edf5f0;
     --blue-700:#1f3d7a;
     --blue-600:#284b96;
+    --blue-050:#eaf0fb;
     --ink-900:#182420;
     --ink-700:#3c4a44;
     --ink-500:#6d7b75;
@@ -18,7 +19,6 @@
     --bg:#f4f7f5;
     --radius-sm:6px;
     --radius-md:10px;
-    --shadow-sm:0 1px 2px rgba(16,40,28,.05);
     --maxw:1200px;
     --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
@@ -37,37 +37,22 @@
     flex-direction:column;
   }
   main{flex-grow:1;}
-  h1,h2,h3,p,ul{margin:0;padding:0;}
+  h1,h2,h3,h4,p,ul{margin:0;padding:0;}
   ul{list-style:none;}
   a{color:inherit;text-decoration:none;}
-  svg{display:block;max-width:100%;}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
-
-  .container{
-    width:100%;
-    max-width:var(--maxw);
-    margin-inline:auto;
-    padding-inline:20px;
-  }
-  .sr-only{
-    position:absolute;width:1px;height:1px;
-    padding:0;margin:-1px;overflow:hidden;
-    clip:rect(0 0 0 0);white-space:nowrap;border:0;
-  }
+  .container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px;}
   :focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:4px;}
 
+  /* ================= 顶部导航 ================= */
   .site-header{
     position:sticky;top:0;z-index:100;
-    background:var(--green-600);
-    color:#fff;
+    background:var(--green-600);color:#fff;
     box-shadow:0 2px 12px rgba(0,40,20,.16);
   }
   .nav-inner{
-    max-width:var(--maxw);
-    margin-inline:auto;
-    padding:0 20px;
-    min-height:68px;
-    display:flex;align-items:center;gap:14px;
+    max-width:var(--maxw);margin-inline:auto;padding:0 20px;
+    min-height:68px;display:flex;align-items:center;gap:14px;
   }
   .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:6px 0;}
   .brand-mark{
@@ -82,44 +67,18 @@
   }
   .main-nav{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0;}
   .nav-list{display:flex;align-items:center;flex-wrap:nowrap;gap:1px;}
-  .nav-list > li{position:relative;}
   .nav-link{
     display:block;padding:9px;font-size:14px;line-height:1.4;
     white-space:nowrap;border-radius:var(--radius-sm);
     transition:background-color .16s ease;
   }
   .nav-link:hover,.nav-link:focus-visible{background:rgba(255,255,255,.16);}
-  .nav-link.is-current{background:rgba(255,255,255,.2);font-weight:600;}
-  .has-sub > .nav-link::after{
-    content:"";display:inline-block;width:0;height:0;margin-left:5px;vertical-align:2px;
-    border-left:3.5px solid transparent;border-right:3.5px solid transparent;
-    border-top:4px solid currentColor;opacity:.75;
-  }
-  .sub-nav{
-    position:absolute;top:calc(100% + 4px);left:0;min-width:132px;padding:6px;
-    background:#fff;color:var(--ink-900);border-radius:var(--radius-md);
-    box-shadow:0 10px 30px rgba(16,40,28,.18);
-    opacity:0;visibility:hidden;transform:translateY(-6px);
-    transition:opacity .16s ease,transform .16s ease,visibility .16s;
-  }
-  .sub-nav::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;}
-  .sub-nav a{
-    display:block;padding:8px 12px;font-size:14px;
-    border-radius:var(--radius-sm);white-space:nowrap;
-    transition:background-color .14s ease,color .14s ease;
-  }
-  .sub-nav a:hover,.sub-nav a:focus-visible{background:var(--green-050);color:var(--green-700);}
-  .has-sub:hover > .sub-nav,
-  .has-sub:focus-within > .sub-nav,
-  .has-sub.is-open > .sub-nav{opacity:1;visibility:visible;transform:translateY(0);}
-
   .nav-tools{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:6px;}
   .my-link{
     padding:7px 13px;font-size:13px;line-height:1.4;white-space:nowrap;
-    background:rgba(255,255,255,.22);color:#fff;
-    border-radius:var(--radius-sm);transition:background-color .16s ease;
+    background:rgba(255,255,255,.24);color:#fff;
+    border-radius:var(--radius-sm);
   }
-  .my-link:hover{background:rgba(255,255,255,.32);}
   .logout{
     padding:7px 13px;font-size:13px;line-height:1.4;white-space:nowrap;
     color:#fff;background:#c8392f;border-radius:var(--radius-sm);
@@ -127,67 +86,149 @@
   }
   .logout:hover{background:#a82c24;}
 
-  .page-title{
-    font-size:24px;color:var(--green-700);
-    padding-bottom:12px;border-bottom:2px solid var(--green-600);
-    margin:30px 0 20px;
+  /* ================= 演示切换条 ================= */
+  .demo-bar{
+    background:#fff;border-bottom:1px solid var(--line);
+    font-size:13px;color:var(--ink-500);
   }
+  .demo-inner{
+    max-width:var(--maxw);margin-inline:auto;padding:10px 20px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .demo-btn{
+    padding:5px 12px;font-size:13px;border-radius:20px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-700);
+    transition:all .16s ease;
+  }
+  .demo-btn.active{
+    background:var(--green-600);color:#fff;border-color:var(--green-600);
+  }
+
+  /* ================= 三套页面容器 ================= */
+  .role-page{display:none;}
+  .role-page.active{display:block;}
+
+  .page-head{
+    padding:26px 0 18px;
+    border-bottom:2px solid var(--green-600);
+    margin-bottom:22px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:14px;flex-wrap:wrap;
+  }
+  .page-head h2{font-size:24px;color:var(--green-700);}
+  .page-head .sub{font-size:13px;color:var(--ink-500);margin-top:4px;}
+  .badge{
+    display:inline-block;padding:4px 12px;border-radius:20px;
+    font-size:13px;font-weight:600;white-space:nowrap;
+  }
+  .badge-manager{background:var(--blue-050);color:var(--blue-700);}
+  .badge-teacher{background:var(--green-050);color:var(--green-700);}
+  .badge-student{background:#e8f4ff;color:#1f5880;}
+
   .card{
     background:#fff;border-radius:8px;
     box-shadow:0 2px 10px #00000008;
-    padding:24px;margin-bottom:18px;
+    padding:22px;margin-bottom:18px;
   }
-  .card h3{color:var(--green-700);font-size:18px;margin-bottom:14px;}
-  .info-row{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px;}
-  .info-row .k{color:var(--ink-500);min-width:96px;}
-  .tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:13px;}
-  .tag-manager{background:#dceaff;color:var(--blue-700);}
-  .tag-teacher{background:var(--green-050);color:var(--green-700);}
-  .note{
-    margin-top:10px;font-size:14px;line-height:1.8;
-    color:var(--ink-500);background:var(--green-050);
-    border-radius:var(--radius-sm);padding:12px 14px;
+  .card h3{
+    font-size:17px;color:var(--green-700);
+    margin-bottom:14px;padding-left:10px;
+    border-left:4px solid var(--green-600);
   }
-  .debug-info{
-    background:#f0f0f0;
-    padding:10px;
-    font-size:13px;
-    margin-bottom:12px;
+
+  /* 信息行 */
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 24px;}
+  .info-row{
+    display:flex;gap:10px;padding:7px 0;font-size:15px;
+    border-bottom:1px dashed var(--line);
   }
-  .perm-list{margin-top:6px;}
+  .info-row .k{color:var(--ink-500);min-width:88px;flex-shrink:0;}
+  .info-row .v{color:var(--ink-900);}
+
+  /* 数据卡片 */
+  .stat-grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    margin-bottom:18px;
+  }
+  .stat-card{
+    background:#fff;border-radius:8px;padding:18px;
+    box-shadow:0 2px 10px #00000008;
+    border-top:3px solid var(--green-600);
+  }
+  .stat-card .num{
+    font-size:26px;font-weight:700;color:var(--green-700);line-height:1.2;
+  }
+  .stat-card .lbl{font-size:13px;color:var(--ink-500);margin-top:4px;}
+  .stat-card.blue{border-top-color:var(--blue-600);}
+  .stat-card.blue .num{color:var(--blue-700);}
+  .stat-card.warn{border-top-color:#e8a33d;}
+  .stat-card.warn .num{color:#b87413;}
+
+  /* 表格 */
+  .data-table{width:100%;border-collapse:collapse;font-size:15px;}
+  .data-table th{
+    text-align:left;font-weight:600;font-size:14px;
+    color:var(--ink-700);background:var(--green-050);
+    padding:10px 12px;
+  }
+  .data-table td{
+    padding:10px 12px;border-bottom:1px solid var(--line);
+  }
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table .num-col{font-weight:600;color:var(--green-700);}
+
+  /* 列表 */
+  .list-item{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;padding:11px 0;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .list-item:last-child{border-bottom:none;}
+  .list-item .meta{font-size:13px;color:var(--ink-500);flex-shrink:0;}
+  .state{
+    display:inline-block;padding:2px 9px;border-radius:4px;
+    font-size:12px;white-space:nowrap;
+  }
+  .state-todo{background:#fdf0e2;color:#b87413;}
+  .state-done{background:var(--green-050);color:var(--green-700);}
+  .state-wait{background:var(--blue-050);color:var(--blue-700);}
+
+  /* 权限 */
   .perm-item{
     display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;
   }
   .perm-item:last-child{border-bottom:none;}
-  .perm-yes{color:var(--green-700);}
-  .perm-no{color:#c8392f;}
-  .perm-src{font-size:13px;color:var(--ink-500);}
+  .perm-yes{color:var(--green-700);font-size:13px;}
+  .perm-no{color:#c8392f;font-size:13px;}
 
-  .btn-row{display:flex;flex-wrap:wrap;gap:10px;}
-  .btn{
-    padding:9px 16px;font-size:14px;border-radius:var(--radius-sm);
-    color:#fff;transition:opacity .16s ease;
+  /* 课表 */
+  .timetable{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
   }
-  .btn:hover{opacity:.88;}
-  .btn-manager{background:var(--blue-600);}
-  .btn-teacher{background:var(--green-600);}
-  .btn-outline{
-    background:#fff;color:var(--ink-700);border:1px solid var(--line);
+  .tt-cell{
+    border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:10px;font-size:13px;line-height:1.6;background:#fff;
+  }
+  .tt-cell .day{
+    display:block;font-weight:600;color:var(--green-700);
+    margin-bottom:4px;font-size:13px;
   }
 
-  footer{
-    background:#222;color:#aaa;text-align:center;
-    padding:24px;font-size:14px;
-  }
+  footer{background:#222;color:#aaa;text-align:center;padding:24px;font-size:14px;}
+
   @media(max-width:768px){
+    .info-grid{grid-template-columns:1fr;}
+    .timetable{grid-template-columns:repeat(2,1fr);}
     .nav-list{gap:2px;}
-    .info-row .k{min-width:80px;}
+    .page-head h2{font-size:20px;}
   }
 </style>
 </head>
 <body>
 
+<!-- ================= 导航 ================= -->
 <header class="site-header">
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="火华中学首页">
@@ -202,19 +243,7 @@
       <ul class="nav-list">
         <li><a class="nav-link" href="index.html">首页</a></li>
         <li><a class="nav-link" href="about.html">学校概况</a></li>
-        <li class="has-sub">
-          <a class="nav-link" href="org.html">机构设置</a>
-          <div class="sub-nav">
-            <a href="org.html">校长室</a>
-            <a href="org.html">教务处</a>
-            <a href="org.html">教科处</a>
-            <a href="org.html">政教处</a>
-            <a href="org.html">财务处</a>
-            <a href="org.html">总务处</a>
-            <a href="org.html">高中部</a>
-            <a href="org.html">初中部</a>
-          </div>
-        </li>
+        <li><a class="nav-link" href="org.html">机构设置</a></li>
         <li><a class="nav-link" href="news.html">新闻公告·党建</a></li>
         <li><a class="nav-link" href="enroll.html">招生信息</a></li>
         <li><a class="nav-link" href="resource.html">教学资源</a></li>
@@ -224,144 +253,394 @@
       </ul>
 
       <div class="nav-tools">
-        <a class="my-link is-current" href="my.html" aria-current="page">我的</a>
+        <a class="my-link" href="my.html">我的</a>
         <a class="logout" href="login.html" id="btnLogout">退出登录</a>
       </div>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="container">
-    <h2 class="page-title">个人中心</h2>
-    <div class="debug-info" id="debugBox"></div>
-    <div class="card">
-      <h3>当前登录账号信息</h3>
-      <div class="info-row"><span class="k">登录账号</span><span id="uName">-</span></div>
-      <div class="info-row"><span class="k">账号角色</span><span id="uRole">-</span></div>
-      <div class="info-row"><span class="k">权限来源</span><span>由账号身份授权，与登录设备无关</span></div>
-      <div class="note">
-        本页演示：中层员工可在个人独立电脑登录，也可在教师合用公用电脑登录；
-        普通教师在公用电脑登录，权限全部由账号决定，不因换了哪台电脑而改变。
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>账号授权业务权限</h3>
-      <div class="perm-list" id="permBox"></div>
-    </div>
-
-    <div class="card">
-      <h3>模拟公用电脑切换账号（演示）</h3>
-      <p style="font-size:15px;color:var(--ink-700);margin-bottom:14px;">
-        模拟同一台电脑上换人使用：点击下面按钮切换账号，本页权限列表会立即变化。
-      </p>
-      <div class="btn-row">
-        <button class="btn btn-manager" id="btnManager">以中层账号登录（模拟）</button>
-        <button class="btn btn-teacher" id="btnTeacher">以普通教师登录（模拟）</button>
-        <a class="btn btn-outline" href="login.html" id="btnRelogin">去登录页重新登录</a>
-      </div>
-    </div>
+<!-- ================= 演示切换条 ================= -->
+<div class="demo-bar">
+  <div class="demo-inner">
+    <span>演示：模拟同一台电脑切换登录身份 →</span>
+    <button class="demo-btn" data-role="manager">中层管理</button>
+    <button class="demo-btn" data-role="teacher">普通教师</button>
+    <button class="demo-btn" data-role="student">学生</button>
   </div>
+</div>
+
+<main>
+  <!-- ============================================================
+       页面 1：中层管理个人中心
+  ============================================================ -->
+  <section class="role-page" id="page-manager">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <h2>中层管理个人中心</h2>
+          <div class="sub">管理决策 · 审批发布 · 全校数据</div>
+        </div>
+        <span class="badge badge-manager">中层管理</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card blue">
+          <div class="num">12</div>
+          <div class="lbl">待处理审批</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">5</div>
+          <div class="lbl">本周发布通知</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">186</div>
+          <div class="lbl">在册教职工</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="num">78%</div>
+          <div class="lbl">招生计划完成率</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>账号信息</h3>
+        <div class="info-grid">
+          <div class="info-row"><span class="k">登录账号</span><span class="v js-name">-</span></div>
+          <div class="info-row"><span class="k">身份角色</span><span class="v">中层管理</span></div>
+          <div class="info-row"><span class="k">所属部门</span><span class="v">教务处</span></div>
+          <div class="info-row"><span class="k">登录方式</span><span class="v">账号授权（个人电脑 / 公用电脑均可）</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>待办审批</h3>
+        <div class="list-item">
+          <span>期中教学安排调整申请 · 教务处提交</span>
+          <span class="state state-todo">待审批</span>
+        </div>
+        <div class="list-item">
+          <span>教师外出培训经费申请 · 教科处提交</span>
+          <span class="state state-todo">待审批</span>
+        </div>
+        <div class="list-item">
+          <span>总务处设备采购单（教学楼 3F）</span>
+          <span class="state state-wait">审批中</span>
+        </div>
+        <div class="list-item">
+          <span>初中部秋季研学活动方案</span>
+          <span class="state state-done">已通过</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>账号授权业务功能</h3>
+        <div id="perm-manager"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       页面 2：普通教师个人中心
+  ============================================================ -->
+  <section class="role-page" id="page-teacher">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <h2>教师个人中心</h2>
+          <div class="sub">我的教学 · 我的资源 · 我的任务</div>
+        </div>
+        <span class="badge badge-teacher">普通教师</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="num">16</div>
+          <div class="lbl">本周课时</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">42</div>
+          <div class="lbl">待批作业</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">18</div>
+          <div class="lbl">我的教学资源</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="num">1</div>
+          <div class="lbl">待提交报表</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>账号信息</h3>
+        <div class="info-grid">
+          <div class="info-row"><span class="k">登录账号</span><span class="v js-name">-</span></div>
+          <div class="info-row"><span class="k">身份角色</span><span class="v">普通教师</span></div>
+          <div class="info-row"><span class="k">任教班级</span><span class="v">高一（3）班、（5）班</span></div>
+          <div class="info-row"><span class="k">任教科目</span><span class="v">语文</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>我的课表</h3>
+        <div class="timetable">
+          <div class="tt-cell"><span class="day">周一</span>1-2节 高一(3)班<br>5-6节 高一(5)班</div>
+          <div class="tt-cell"><span class="day">周二</span>3-4节 高一(5)班</div>
+          <div class="tt-cell"><span class="day">周三</span>1-2节 高一(3)班<br>7-8节 备课组活动</div>
+          <div class="tt-cell"><span class="day">周四</span>5-6节 高一(3)班</div>
+          <div class="tt-cell"><span class="day">周五</span>3-4节 高一(5)班</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>教学任务</h3>
+        <div class="list-item">
+          <span>提交本月教学进度表</span>
+          <span class="state state-todo">待提交</span>
+        </div>
+        <div class="list-item">
+          <span>高一(3)班期中试卷批阅</span>
+          <span class="state state-wait">进行中</span>
+        </div>
+        <div class="list-item">
+          <span>上传《赤壁赋》同步课件</span>
+          <span class="state state-done">已完成</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>账号授权业务功能</h3>
+        <div id="perm-teacher"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       页面 3：学生个人中心
+  ============================================================ -->
+  <section class="role-page" id="page-student">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <h2>学生个人中心</h2>
+          <div class="sub">我的成绩 · 我的作业 · 我的课表</div>
+        </div>
+        <span class="badge badge-student">学生</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="num">91.2</div>
+          <div class="lbl">本学期平均分</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">6</div>
+          <div class="lbl">本月在校天数（天）</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="num">3</div>
+          <div class="lbl">今日待完成作业</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="num">2</div>
+          <div class="lbl">未读通知</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>学生信息</h3>
+        <div class="info-grid">
+          <div class="info-row"><span class="k">学号</span><span class="v js-name">-</span></div>
+          <div class="info-row"><span class="k">身份角色</span><span class="v">学生</span></div>
+          <div class="info-row"><span class="k">所在班级</span><span class="v">高一（3）班</span></div>
+          <div class="info-row"><span class="k">班主任</span><span class="v">李老师</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>本学期成绩</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>科目</th>
+              <th>期中成绩</th>
+              <th>班级排名</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>语文</td><td class="num-col">92</td><td>第 5 名</td></tr>
+            <tr><td>数学</td><td class="num-col">88</td><td>第 11 名</td></tr>
+            <tr><td>英语</td><td class="num-col">95</td><td>第 3 名</td></tr>
+            <tr><td>物理</td><td class="num-col">86</td><td>第 14 名</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>今日作业</h3>
+        <div class="list-item">
+          <span>语文 · 《赤壁赋》背诵并默写第 2 段</span>
+          <span class="state state-todo">未完成</span>
+        </div>
+        <div class="list-item">
+          <span>数学 · 练习册 P42 第 1—8 题</span>
+          <span class="state state-wait">进行中</span>
+        </div>
+        <div class="list-item">
+          <span>英语 · Unit 4 单词抄写 + 听力训练</span>
+          <span class="state state-done">已完成</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>我的课表</h3>
+        <div class="timetable">
+          <div class="tt-cell"><span class="day">周一</span>语文 · 数学<br>英语 · 物理</div>
+          <div class="tt-cell"><span class="day">周二</span>数学 · 英语<br>化学 · 体育</div>
+          <div class="tt-cell"><span class="day">周三</span>语文 · 物理<br>历史 · 班会</div>
+          <div class="tt-cell"><span class="day">周四</span>英语 · 数学<br>生物 · 地理</div>
+          <div class="tt-cell"><span class="day">周五</span>语文 · 化学<br>音乐 · 自习</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>账号授权业务功能</h3>
+        <div id="perm-student"></div>
+      </div>
+
+    </div>
+  </section>
 </main>
 
 <footer>火华中学 版权所有 ©2026 | 智慧校园统一平台</footer>
 
 <script>
-  var roleData = {
+  /* ============ 权限总表 ============ */
+  var PERMS = [
+    {key:"noticePublish", name:"全校通知公告发布"},
+    {key:"approve",       name:"部门审批流程处理"},
+    {key:"reportAll",     name:"全校业务数据报表查看"},
+    {key:"resManage",     name:"教学资源上传与审核"},
+    {key:"staffView",     name:"教职工信息查看"},
+    {key:"enrollView",    name:"招生数据查看与统计"},
+    {key:"noticeView",    name:"校内通知公告查看"},
+    {key:"resDownload",   name:"教学资源课件题库下载"},
+    {key:"workReport",    name:"教学工作报表提交"},
+    {key:"scoreInput",    name:"学生成绩录入"},
+    {key:"timetable",     name:"查看班级课程表"},
+    {key:"scoreSelf",     name:"查看个人成绩"},
+    {key:"homework",      name:"查看作业与通知"}
+  ];
+
+  /* ============ 身份定义 ============ */
+  var ROLES = {
     manager:{
       roleName:"中层管理",
-      tagClass:"tag-manager",
-      perms:[
-        {name:"全校通知公告发布", ok:true},
-        {name:"部门审批流程处理", ok:true},
-        {name:"全校业务数据报表查看", ok:true},
-        {name:"教学资源上传与审核", ok:true},
-        {name:"教职工信息查看", ok:true},
-        {name:"招生数据查看与统计", ok:true},
-        {name:"校内通知公告查看", ok:true},
-        {name:"教学资源课件题库下载", ok:true},
-        {name:"教学工作报表提交", ok:true},
-        {name:"学生成绩录入", ok:true}
-      ]
+      allow:["noticePublish","approve","reportAll","resManage","staffView","enrollView",
+             "noticeView","resDownload","workReport","scoreInput"],
+      demoName:"zhangzhuren"
     },
     teacher:{
       roleName:"普通教师",
-      tagClass:"tag-teacher",
-      perms:[
-        {name:"全校通知公告发布", ok:false},
-        {name:"部门审批流程处理", ok:false},
-        {name:"全校业务数据报表查看", ok:false},
-        {name:"教学资源上传与审核", ok:false},
-        {name:"教职工信息查看", ok:false},
-        {name:"招生数据查看与统计", ok:false},
-        {name:"校内通知公告查看", ok:true},
-        {name:"教学资源课件题库下载", ok:true},
-        {name:"教学工作报表提交", ok:true},
-        {name:"学生成绩录入", ok:true}
-      ]
+      allow:["noticeView","resDownload","workReport","scoreInput","timetable"],
+      demoName:"lilaoshi"
+    },
+    student:{
+      roleName:"学生",
+      allow:["noticeView","resDownload","timetable","scoreSelf","homework"],
+      demoName:"202601001"
     }
   };
 
-  var uName = document.getElementById("uName");
-  var uRole = document.getElementById("uRole");
-  var permBox = document.getElementById("permBox");
-  var debugBox = document.getElementById("debugBox");
+  /* ============ 渲染权限列表 ============ */
+  function buildPermList(role){
+    var allow = ROLES[role].allow;
+    var html = "";
+    for(var i = 0; i < PERMS.length; i++){
+      var p = PERMS[i];
+      var ok = allow.indexOf(p.key) > -1;
+      html += '<div class="perm-item">'
+            +   '<span>' + (ok ? "✅ " : "⛔ ") + p.name + '</span>'
+            +   '<span class="' + (ok ? "perm-yes" : "perm-no") + '">'
+            +     (ok ? "已授权" : "无权限")
+            +   '</span>'
+            + '</div>';
+    }
+    return html;
+  }
 
+  document.getElementById("perm-manager").innerHTML = buildPermList("manager");
+  document.getElementById("perm-teacher").innerHTML = buildPermList("teacher");
+  document.getElementById("perm-student").innerHTML = buildPermList("student");
+
+  /* ============ 会话 ============ */
   var loginName = sessionStorage.getItem("loginUserName");
   var loginRole = sessionStorage.getItem("loginUserRole");
-  debugBox.innerText = `读取：loginUserName="${loginName}", loginUserRole="${loginRole}"`;
 
-  if(!loginName || !loginRole || !roleData[loginRole]){
-    alert("请先登录！（读取会话为空）");
+  if(!loginName || !loginRole || !ROLES[loginRole]){
     window.location.replace("login.html");
   }
 
-  function render(role, name){
-    var data = roleData[role];
-    uName.textContent = name;
-    uRole.innerHTML = '<span class="tag ' + data.tagClass + '">' + data.roleName + '</span>';
-    var html = "";
-    for(var i = 0; i < data.perms.length; i++){
-      var p = data.perms[i];
-      if(p.ok){
-        html += '<div class="perm-item">'
-              + '<span>✅ ' + p.name + '</span>'
-              + '<span class="perm-src perm-yes">已授权</span>'
-              + '</div>';
+  /* ============ 切换显示对应页面 ============ */
+  function showPage(role, name){
+    // 隐藏全部页面
+    var pages = document.querySelectorAll(".role-page");
+    for(var i = 0; i < pages.length; i++){
+      pages[i].classList.remove("active");
+    }
+    // 显示当前身份页面
+    var target = document.getElementById("page-" + role);
+    if(target){ target.classList.add("active"); }
+
+    // 填充账号名称
+    var names = document.querySelectorAll(".js-name");
+    for(var j = 0; j < names.length; j++){
+      names[j].textContent = name;
+    }
+
+    // 演示按钮高亮
+    var btns = document.querySelectorAll(".demo-btn");
+    for(var k = 0; k < btns.length; k++){
+      if(btns[k].getAttribute("data-role") === role){
+        btns[k].classList.add("active");
       }else{
-        html += '<div class="perm-item">'
-              + '<span>⛔ ' + p.name + '</span>'
-              + '<span class="perm-src perm-no">无权限</span>'
-              + '</div>';
+        btns[k].classList.remove("active");
       }
     }
-    permBox.innerHTML = html;
+
+    document.title = "火华中学－" + ROLES[role].roleName + "个人中心";
+    window.scrollTo(0, 0);
   }
 
-  render(loginRole, loginName);
+  showPage(loginRole, loginName);
 
-  function switchRole(role, demoName){
-    sessionStorage.setItem("loginUserName", demoName);
-    sessionStorage.setItem("loginUserRole", role);
-    loginName = demoName;
-    loginRole = role;
-    render(role, demoName);
-    debugBox.innerText = `读取：loginUserName="${loginName}", loginUserRole="${loginRole}"`;
+  /* ============ 演示：同机切换身份 ============ */
+  var demoBtns = document.querySelectorAll(".demo-btn");
+  for(var d = 0; d < demoBtns.length; d++){
+    demoBtns[d].addEventListener("click", function(){
+      var role = this.getAttribute("data-role");
+      var name = ROLES[role].demoName;
+      sessionStorage.setItem("loginUserName", name);
+      sessionStorage.setItem("loginUserRole", role);
+      loginRole = role;
+      loginName = name;
+      showPage(role, name);
+    });
   }
 
-  document.getElementById("btnManager").addEventListener("click", function(){
-    switchRole("manager", "zhangzhuren");
-  });
-  document.getElementById("btnTeacher").addEventListener("click", function(){
-    switchRole("teacher", "lilaoshi");
-  });
-
+  /* ============ 退出登录 ============ */
   document.getElementById("btnLogout").addEventListener("click", function(e){
     e.preventDefault();
     sessionStorage.clear();
-    localStorage.removeItem("saveUserName");
-    localStorage.removeItem("saveUserRole");
+    localStorage.removeItem("saveName_manager");
+    localStorage.removeItem("saveName_teacher");
+    localStorage.removeItem("saveName_student");
     window.location.href = "login.html";
   });
 </script>
